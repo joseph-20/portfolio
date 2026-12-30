@@ -1045,6 +1045,7 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 32px;
+  min-width: 0;
   backdrop-filter: blur(12px);
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
 }
@@ -2277,8 +2278,9 @@ code {
   .bento-bio,
   .bento-pillars,
   .bento-location,
-  .bento-interests {
-    grid-column: span 12;
+  .bento-interests,
+  .bento-terminal {
+    grid-column: 1 / -1;
     grid-row: auto;
   }
 
@@ -2591,7 +2593,9 @@ code {
    INTERACTIVE DEVELOPER TERMINAL (INSIDE ABOUT BENTO)
    ========================================================================== */
 .bento-terminal {
-  grid-column: span 12;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
   padding: 0;
   background: rgba(9, 12, 10, 0.9);
   border-color: var(--border-strong);
@@ -2923,32 +2927,309 @@ code {
 }
 
 /* ==========================================================================
-   RESPONSIVE TWEAKS FOR NEW MODULES
+   RESPONSIVE TWEAKS FOR NEW MODULES & PHONE USABILITY
    ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.mobile-menu {
+  max-height: calc(100svh - 92px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hero-grid > *,
+.contact-grid > *,
+.project-card > *,
+.skills-grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 820px) {
-  .nav-icon-btn {
+  .nav-shell {
+    padding: 0 8px 0 18px;
+    gap: 10px;
+  }
+
+  /* Keep theme dot visible on tablet/phone so visitors can switch themes anytime */
+  .cmd-nav-btn {
     display: none;
+  }
+
+  .theme-btn {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
   }
 
   .process-strip {
     grid-template-columns: 1fr;
   }
+
+  .hero-visual {
+    justify-content: center;
+  }
+
+  .cmd-backdrop {
+    padding: 20px 14px;
+  }
+
+  .cmd-footer {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
+  .section {
+    padding: 68px 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 96px 0 48px;
+  }
+
+  .eyebrow-badge {
+    font-size: 0.68rem;
+    padding: 6px 12px;
+    max-width: 100%;
+  }
+
+  .hero-statement {
+    font-size: clamp(2rem, 8.8vw, 2.75rem);
+    line-height: 1.06;
+  }
+
+  .hero-subtitle {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .typing-chip {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-cta-group {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-cta-group .btn {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .profile-frame {
+    max-width: 330px;
+    padding: 14px;
+  }
+
+  /* Keep floating chips neatly inside mobile bounds */
+  .floating-chip {
+    font-size: 0.68rem;
+    padding: 7px 11px;
+  }
+
+  .chip-top {
+    left: 4px;
+    top: -10px;
+  }
+
+  .chip-bottom {
+    right: 4px;
+    bottom: -10px;
+  }
+
+  .scroll-indicator {
+    margin-top: 32px;
+  }
+
+  /* Terminal phone layout: clean single-row scrollable chips + no iOS zoom */
+  .terminal-chrome {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .terminal-title {
+    font-size: 0.7rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .terminal-hint {
+    font-size: 0.6rem;
+    padding: 2px 7px;
+    flex-shrink: 0;
+  }
+
+  .terminal-chips {
+    padding: 12px 14px 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .terminal-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .term-chip {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    font-size: 0.76rem;
+  }
+
+  .terminal-body {
+    padding: 12px 14px 10px;
+    font-size: 0.78rem;
+    max-height: 200px;
+  }
+
   .term-prompt {
     display: none;
   }
 
   .terminal-input-row {
-    padding: 12px 16px 14px;
+    padding: 12px 14px 14px;
   }
 
   .terminal-input-row::before {
     content: "%";
     font-family: var(--font-mono);
     color: var(--accent);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form & terminal inputs */
+  .terminal-input,
+  .field input,
+  .field textarea,
+  .cmd-input {
+    font-size: 16px;
+  }
+
+  /* Skills filter tabs: easy horizontal thumb scroll on narrow phones */
+  .filter-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab {
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 9px 14px;
+    white-space: nowrap;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .project-actions .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .media-hint {
+    opacity: 1;
+    transform: none;
+  }
+
+  .channel-card {
+    padding: 14px;
+  }
+
+  .copy-btn {
+    padding: 8px 14px;
+    flex-shrink: 0;
+  }
+
+  .mobile-menu-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-dialog {
+    max-height: 88svh;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-nav {
+    gap: 14px 18px;
+  }
+
+  .footer-watermark {
+    font-size: clamp(2rem, 11vw, 3.4rem);
+    margin-top: 24px;
+  }
+
+  .toast {
+    bottom: 78px;
+    width: calc(100vw - 28px);
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .bento-card,
+  .project-body,
+  .contact-form-wrap {
+    padding: 20px;
+  }
+
+  .floating-chip {
+    display: none;
+  }
+
+  .hero-statement {
+    font-size: 1.9rem;
+  }
+
+  .service-name {
+    font-size: 1.2rem;
   }
 }
 
