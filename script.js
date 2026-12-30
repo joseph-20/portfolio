@@ -9,6 +9,68 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
+     0. DYNAMIC ACCENT THEME SYSTEM
+     ------------------------------------------------------------------------ */
+  const THEMES = {
+    green: { label: "Acid Green", rgb: "123, 255, 74" },
+    cyan: { label: "Cyber Cyan", rgb: "0, 240, 255" },
+    amber: { label: "Solar Amber", rgb: "255, 184, 0" },
+    violet: { label: "Ultraviolet", rgb: "192, 132, 255" }
+  };
+  const THEME_KEYS = Object.keys(THEMES);
+  let activeTheme = "green";
+  let accentRgb = THEMES.green.rgb;
+
+  function applyTheme(name, notify = false) {
+    const key = THEMES[name] ? name : "green";
+    activeTheme = key;
+    accentRgb = THEMES[key].rgb;
+    document.documentElement.setAttribute("data-theme", key);
+
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-set-theme") === key);
+    });
+
+    try {
+      localStorage.setItem("js-portfolio-theme", key);
+    } catch {
+      /* Ignore storage errors on restricted file:// contexts */
+    }
+
+    if (notify) {
+      showToast(`Accent theme switched to ${THEMES[key].label}.`);
+    }
+  }
+
+  try {
+    const savedTheme = localStorage.getItem("js-portfolio-theme");
+    if (savedTheme && THEMES[savedTheme]) applyTheme(savedTheme, false);
+  } catch {
+    /* Ignore storage errors */
+  }
+
+  /* ------------------------------------------------------------------------
+     0B. SLEEK INTRO PRELOADER CURTAIN
+     ------------------------------------------------------------------------ */
+  const preloader = document.getElementById("preloader");
+  if (preloader) {
+    const hidePreloader = () => preloader.classList.add("is-done");
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem("js-preloader-seen") === "1";
+      sessionStorage.setItem("js-preloader-seen", "1");
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (prefersReducedMotion || alreadySeen) {
+      hidePreloader();
+    } else {
+      setTimeout(hidePreloader, 860);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      PROJECT DETAILS DATA (used by Quick-View Modal)
      Replace placeholder URLs in handlePlaceholderLinks when deploying live.
      ------------------------------------------------------------------------ */
@@ -331,7 +393,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(123, 255, 74, 0.38)";
+        ctx.fillStyle = `rgba(${accentRgb}, 0.38)`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -343,7 +405,7 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(123, 255, 74, ${(1 - dist / 135) * 0.13})`;
+            ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - dist / 135) * 0.13})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -357,7 +419,7 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(123, 255, 74, ${(1 - mDist / 170) * 0.25})`;
+            ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - mDist / 170) * 0.25})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -641,7 +703,7 @@
   const formResult = document.getElementById("form-result");
   const mailtoDirectLink = document.getElementById("mailto-direct-link");
   const copyDraftBtn = document.getElementById("copy-draft-btn");
-  const recipientEmail = "joseph.seby@example.com"; // Replace with real email address
+  const recipientEmail = "josephseby2007@gmail.com";
 
   let lastFormattedDraft = "";
 
@@ -728,6 +790,296 @@
       if (lastFormattedDraft) {
         copyText(lastFormattedDraft, "Email draft copied to clipboard.");
       }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     15. THEME SWITCHER BUTTONS
+     ------------------------------------------------------------------------ */
+  const themeToggleBtn = document.getElementById("theme-toggle-btn");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const nextIndex = (THEME_KEYS.indexOf(activeTheme) + 1) % THEME_KEYS.length;
+      applyTheme(THEME_KEYS[nextIndex], true);
+    });
+  }
+
+  document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.getAttribute("data-set-theme"), true);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     16. INTERACTIVE DEVELOPER TERMINAL
+     ------------------------------------------------------------------------ */
+  const terminalForm = document.getElementById("terminal-form");
+  const terminalInput = document.getElementById("terminal-input");
+  const terminalOutput = document.getElementById("terminal-output");
+  const termHistory = [];
+  let termHistoryIndex = -1;
+
+  function appendTermLine(text, className = "term-line") {
+    if (!terminalOutput) return;
+    const div = document.createElement("div");
+    div.className = className;
+    div.textContent = text;
+    terminalOutput.appendChild(div);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  function runTerminalCommand(raw) {
+    const cmd = raw.trim();
+    if (!cmd || !terminalOutput) return;
+
+    termHistory.push(cmd);
+    termHistoryIndex = termHistory.length;
+    appendTermLine(`joseph@kerala ~ % ${cmd}`, "term-line term-cmd-echo");
+
+    const parts = cmd.toLowerCase().split(/\s+/);
+    const rootCmd = parts[0];
+    const arg = parts[1];
+
+    switch (rootCmd) {
+      case "help":
+        appendTermLine("Available: whoami, college, skills, projects, interests, contact, theme [green|cyan|amber|violet], clear", "term-line term-accent");
+        break;
+      case "whoami":
+        appendTermLine("Joseph Seby — Information Technology Student, Creative Developer & Technology Enthusiast.");
+        break;
+      case "college":
+        appendTermLine("Vishwajyothi College, Vazhakulam — Kerala, India.");
+        break;
+      case "skills":
+        appendTermLine("Programming: C, Python, Java");
+        appendTermLine("Web: HTML5, CSS3, JavaScript");
+        appendTermLine("Other: UI/UX Design, Git & GitHub, Responsive Web Design, Problem Solving");
+        break;
+      case "projects":
+        appendTermLine("01. Smart Helmet System — Road safety concept (helmet/accident detection, GPS, alerts)");
+        appendTermLine("02. Rivo Vehicle Rentals — LIVE: https://jjo727404-cmyk.github.io/rental/#price", "term-line term-accent");
+        appendTermLine("03. Rivo Digital — Digital services brand concept");
+        break;
+      case "interests":
+        appendTermLine("Web Development · UI/UX Design · Artificial Intelligence · Digital Services · Software Development · Creative Technology");
+        break;
+      case "contact":
+        appendTermLine("Email: josephseby2007@gmail.com — or scroll to #contact to compose a draft.");
+        break;
+      case "theme": {
+        if (arg && THEMES[arg]) {
+          applyTheme(arg, true);
+          appendTermLine(`Accent switched to ${THEMES[arg].label}.`, "term-line term-accent");
+        } else {
+          const next = THEME_KEYS[(THEME_KEYS.indexOf(activeTheme) + 1) % THEME_KEYS.length];
+          applyTheme(next, true);
+          appendTermLine(`Accent cycled to ${THEMES[next].label}. (Tip: theme green | cyan | amber | violet)`, "term-line term-accent");
+        }
+        break;
+      }
+      case "clear":
+        terminalOutput.innerHTML = "";
+        break;
+      default:
+        appendTermLine(`command not found: ${rootCmd} — type "help" to see available commands.`, "term-line term-muted");
+    }
+  }
+
+  if (terminalForm && terminalInput) {
+    terminalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runTerminalCommand(terminalInput.value);
+      terminalInput.value = "";
+    });
+
+    terminalInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" && termHistory.length) {
+        e.preventDefault();
+        termHistoryIndex = Math.max(0, termHistoryIndex - 1);
+        terminalInput.value = termHistory[termHistoryIndex] || "";
+      } else if (e.key === "ArrowDown" && termHistory.length) {
+        e.preventDefault();
+        termHistoryIndex = Math.min(termHistory.length, termHistoryIndex + 1);
+        terminalInput.value = termHistory[termHistoryIndex] || "";
+      }
+    });
+  }
+
+  document.querySelectorAll(".term-chip[data-cmd]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      runTerminalCommand(chip.getAttribute("data-cmd"));
+      if (terminalInput) terminalInput.focus();
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     17. COMMAND PALETTE QUICK-LAUNCHER (⌘K / Ctrl+K)
+     ------------------------------------------------------------------------ */
+  const cmdPalette = document.getElementById("cmd-palette");
+  const cmdOpenBtn = document.getElementById("cmd-open-btn");
+  const cmdCloseBtn = document.getElementById("cmd-close-btn");
+  const cmdInput = document.getElementById("cmd-input");
+  const cmdList = document.getElementById("cmd-list");
+
+  const COMMANDS = [
+    { label: "Go to Home", group: "Navigate", action: () => { window.location.hash = "#home"; } },
+    { label: "Go to About Me", group: "Navigate", action: () => { window.location.hash = "#about"; } },
+    { label: "Go to Skills", group: "Navigate", action: () => { window.location.hash = "#skills"; } },
+    { label: "Go to Featured Projects", group: "Navigate", action: () => { window.location.hash = "#projects"; } },
+    { label: "Go to Services", group: "Navigate", action: () => { window.location.hash = "#services"; } },
+    { label: "Go to Contact", group: "Navigate", action: () => { window.location.hash = "#contact"; } },
+    {
+      label: "Open Rivo Vehicle Rentals Live Demo ↗",
+      group: "Project",
+      action: () => window.open("https://jjo727404-cmyk.github.io/rental/#price", "_blank", "noopener,noreferrer")
+    },
+    { label: "Quick View: Smart Helmet System", group: "Project", action: () => openProjectModal("smart-helmet") },
+    { label: "Quick View: Rivo Digital", group: "Project", action: () => openProjectModal("rivo-digital") },
+    { label: "Copy Email Address", group: "Action", action: () => copyText(recipientEmail, `Copied: ${recipientEmail}`) },
+    { label: "Theme: Acid Green", group: "Theme", action: () => applyTheme("green", true) },
+    { label: "Theme: Cyber Cyan", group: "Theme", action: () => applyTheme("cyan", true) },
+    { label: "Theme: Solar Amber", group: "Theme", action: () => applyTheme("amber", true) },
+    { label: "Theme: Ultraviolet", group: "Theme", action: () => applyTheme("violet", true) }
+  ];
+
+  let cmdFiltered = [...COMMANDS];
+  let cmdSelected = 0;
+
+  function renderCmdList() {
+    if (!cmdList) return;
+    if (!cmdFiltered.length) {
+      cmdList.innerHTML = `<div class="cmd-empty">No matching commands found.</div>`;
+      return;
+    }
+
+    cmdList.innerHTML = cmdFiltered
+      .map(
+        (item, idx) =>
+          `<button type="button" class="cmd-item${idx === cmdSelected ? " is-selected" : ""}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === cmdSelected}">
+            <span class="cmd-item-label">${item.label}</span>
+            <span class="cmd-item-group">${item.group}</span>
+          </button>`
+      )
+      .join("");
+
+    cmdList.querySelectorAll("[data-cmd-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = cmdFiltered[Number(btn.getAttribute("data-cmd-idx"))];
+        closeCmdPalette();
+        if (chosen) chosen.action();
+      });
+    });
+  }
+
+  function openCmdPalette() {
+    if (!cmdPalette) return;
+    cmdPalette.hidden = false;
+    document.body.classList.add("modal-open");
+    if (cmdInput) {
+      cmdInput.value = "";
+      cmdFiltered = [...COMMANDS];
+      cmdSelected = 0;
+      renderCmdList();
+      setTimeout(() => cmdInput.focus(), 20);
+    }
+  }
+
+  function closeCmdPalette() {
+    if (!cmdPalette || cmdPalette.hidden) return;
+    cmdPalette.hidden = true;
+    if (!modalBackdrop || modalBackdrop.hidden) {
+      document.body.classList.remove("modal-open");
+    }
+  }
+
+  if (cmdOpenBtn) cmdOpenBtn.addEventListener("click", openCmdPalette);
+  if (cmdCloseBtn) cmdCloseBtn.addEventListener("click", closeCmdPalette);
+  if (cmdPalette) {
+    cmdPalette.addEventListener("click", (e) => {
+      if (e.target === cmdPalette) closeCmdPalette();
+    });
+  }
+
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => {
+      const q = cmdInput.value.trim().toLowerCase();
+      cmdFiltered = COMMANDS.filter(
+        (item) => item.label.toLowerCase().includes(q) || item.group.toLowerCase().includes(q)
+      );
+      cmdSelected = 0;
+      renderCmdList();
+    });
+
+    cmdInput.addEventListener("keydown", (e) => {
+      if (!cmdFiltered.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cmdSelected = (cmdSelected + 1) % cmdFiltered.length;
+        renderCmdList();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cmdSelected = (cmdSelected - 1 + cmdFiltered.length) % cmdFiltered.length;
+        renderCmdList();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = cmdFiltered[cmdSelected];
+        closeCmdPalette();
+        if (chosen) chosen.action();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdPalette && cmdPalette.hidden) {
+        openCmdPalette();
+      } else {
+        closeCmdPalette();
+      }
+    } else if (e.key === "Escape" && cmdPalette && !cmdPalette.hidden) {
+      closeCmdPalette();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     18. MAGNETIC BUTTONS, HERO PARALLAX & SUBTLE CLICK RIPPLE
+     ------------------------------------------------------------------------ */
+  if (isFinePointer && !prefersReducedMotion) {
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const dx = (e.clientX - rect.left - rect.width / 2) * 0.14;
+        const dy = (e.clientY - rect.top - rect.height / 2) * 0.18;
+        el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+      });
+    });
+
+    const auraOne = document.querySelector(".hero-aura-one");
+    const auraTwo = document.querySelector(".hero-aura-two");
+    window.addEventListener(
+      "scroll",
+      () => {
+        const sy = Math.min(window.scrollY, 900);
+        if (auraOne) auraOne.style.transform = `translate3d(0, ${sy * 0.12}px, 0)`;
+        if (auraTwo) auraTwo.style.transform = `translate3d(0, ${-sy * 0.08}px, 0)`;
+      },
+      { passive: true }
+    );
+  }
+
+  if (!prefersReducedMotion) {
+    document.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
     });
   }
 })();
