@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joseph Seby — Creative Developer &amp; IT Student</title>
+  <meta name="description" content="Personal portfolio of Joseph Seby, an Information Technology student at Vishwajyothi College, Vazhakulam, Kerala, India. Exploring web development, UI/UX design, AI, and creative technology.">
+  <meta name="author" content="Joseph Seby">
+  <meta name="theme-color" content="#070808">
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joseph Seby — Building Digital Experiences That Matter">
+  <meta property="og:description" content="Information Technology student at Vishwajyothi College, Vazhakulam, Kerala. Focused on web development, UI/UX design, AI, and creative digital solutions.">
+  <meta property="og:image" content="assets/images/rivo-digital.jpg">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Joseph Seby — Creative Developer &amp; IT Student">
+  <meta name="twitter:description" content="Portfolio of Joseph Seby — Information Technology Student, Creative Developer, and Technology Enthusiast from Kerala, India.">
+
+  <!-- Favicon (SVG monogram) -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Fonts with graceful local fallbacks for offline viewing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Custom Cursor Glow (Desktop fine pointers only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Global Subtle Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SECTION 1: NAVIGATION
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a href="#home" class="brand-logo" aria-label="Joseph Seby Home">
+        JS<span class="accent-dot">.</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active" data-nav="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-nav="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-nav="projects">Projects</a></li>
+          <li><a href="#services" class="nav-link" data-nav="services">Services</a></li>
+          <li><a href="#contact" class="nav-link" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Desktop Status CTA -->
+      <div class="nav-actions">
+        <a href="#contact" class="nav-cta">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span>Let's Talk</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link is-active" data-nav="home"><span class="mono-idx">00</span>Home</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-nav="about"><span class="mono-idx">01</span>About</a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-nav="skills"><span class="mono-idx">02</span>Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link" data-nav="projects"><span class="mono-idx">03</span>Projects</a></li>
+        <li><a href="#services" class="mobile-nav-link" data-nav="services"><span class="mono-idx">04</span>Services</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-nav="contact"><span class="mono-idx">05</span>Contact</a></li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <span class="mono-label">Vazhakulam, Kerala, India</span>
+        <span class="mono-label accent-text" id="mobile-clock">--:-- IST</span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         SECTION 2: HERO
+         ========================================================= -->
+    <section class="hero section" id="home" aria-label="Introduction">
+      <!-- Interactive Ambient Background Canvas -->
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-aura hero-aura-one" aria-hidden="true"></div>
+      <div class="hero-aura hero-aura-two" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Hero Text Column -->
+        <div class="hero-content">
+          <div class="eyebrow-badge reveal">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>Open to creative collaborations &amp; learning</span>
+          </div>
+
+          <h1 class="hero-title reveal reveal-delay-1">
+            <span class="hero-greeting">Hi, I'm Joseph Seby.</span>
+            <span class="hero-statement">
+              Building Digital Experiences <span class="text-accent">That Matter.</span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle reveal reveal-delay-2">
+            Information Technology Student <span class="pipe" aria-hidden="true">|</span>
+            Creative Developer <span class="pipe" aria-hidden="true">|</span>
+            Technology Enthusiast
+          </p>
+
+          <!-- Typing Focus Strip -->
+          <div class="typing-row reveal reveal-delay-2" aria-live="polite">
+            <span class="typing-prefix">Exploring</span>
+            <span class="typing-chip">
+              <span class="typing-text" id="typing-text">Web Development</span>
+              <span class="typing-caret" aria-hidden="true"></span>
+            </span>
+          </div>
+
+          <div class="hero-cta-group reveal reveal-delay-3">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span>View My Projects</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost magnetic">
+              <span>Let's Connect</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Grounded Identity Strip (No Fake Stats) -->
+          <div class="hero-meta reveal reveal-delay-3">
+            <div class="hero-meta-item">
+              <span class="mono-label">Base</span>
+              <span class="hero-meta-value">Kerala, India</span>
+            </div>
+            <div class="hero-meta-divider" aria-hidden="true"></div>
+            <div class="hero-meta-item">
+              <span class="mono-label">College</span>
+              <span class="hero-meta-value">Vishwajyothi College</span>
+            </div>
+            <div class="hero-meta-divider" aria-hidden="true"></div>
+            <div class="hero-meta-item">
+              <span class="mono-label">Local Time</span>
+              <span class="hero-meta-value mono-num" id="hero-clock">--:-- IST</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Profile Card Column -->
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="profile-frame tilt-card" id="profile-card">
+            <span class="corner-tick tl" aria-hidden="true">+</span>
+            <span class="corner-tick tr" aria-hidden="true">+</span>
+            <span class="corner-tick bl" aria-hidden="true">+</span>
+            <span class="corner-tick br" aria-hidden="true">+</span>
+
+            <div class="profile-image-wrap">
+              <!-- Replace assets/images/profile-placeholder.jpg with your real portrait photo anytime -->
+              <img
+                src="assets/images/profile-placeholder.jpg"
+                alt="Abstract dark obsidian and neon green portrait placeholder artwork for Joseph Seby"
+                class="profile-image"
+                width="640"
+                height="640"
+                loading="eager"
+              >
+              <div class="profile-overlay" aria-hidden="true"></div>
+            </div>
+
+            <div class="profile-caption">
+              <div>
+                <span class="profile-name">Joseph Seby</span>
+                <span class="profile-role">IT Student · Vazhakulam</span>
+              </div>
+              <span class="profile-badge">JS.</span>
+            </div>
+          </div>
+
+          <!-- Floating Glass Chips -->
+          <div class="floating-chip chip-top" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <span>Web &amp; UI/UX</span>
+          </div>
+          <div class="floating-chip chip-bottom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="8 6 2 12 8 18" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Creative Technology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span class="scroll-label">Scroll</span>
+      </a>
+    </section>
+
+    <!-- Infinite Kinetic Marquee Ribbon -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Web Development</span><i class="marquee-sep">◆</i>
+          <span>UI/UX Design</span><i class="marquee-sep">◆</i>
+          <span>Artificial Intelligence</span><i class="marquee-sep">◆</i>
+          <span>Digital Services</span><i class="marquee-sep">◆</i>
+          <span>Software Development</span><i class="marquee-sep">◆</i>
+          <span>Creative Technology</span><i class="marquee-sep">◆</i>
+        </div>
+        <div class="marquee-group">
+          <span>Web Development</span><i class="marquee-sep">◆</i>
+          <span>UI/UX Design</span><i class="marquee-sep">◆</i>
+          <span>Artificial Intelligence</span><i class="marquee-sep">◆</i>
+          <span>Digital Services</span><i class="marquee-sep">◆</i>
+          <span>Software Development</span><i class="marquee-sep">◆</i>
+          <span>Creative Technology</span><i class="marquee-sep">◆</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION 3: ABOUT ME
+         ========================================================= -->
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01 / ABOUT</span>
+          <h2 class="section-title" id="about-heading">
+            Curious mind, <span class="text-accent">structured craft.</span>
+          </h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Primary Narrative Card -->
+          <article class="bento-card bento-bio spotlight-card reveal">
+            <span class="corner-tick tl" aria-hidden="true">+</span>
+            <p class="bio-lead">
+              I'm <strong>Joseph Seby</strong>, an Information Technology student at
+              <strong>Vishwajyothi College, Vazhakulam</strong>, based in Kerala, India.
+            </p>
+            <p class="bio-body">
+              I enjoy turning ideas into clean, thoughtful, and genuinely useful digital experiences.
+              My curiosity sits at the intersection of software development, interface design, and
+              emerging technologies — especially artificial intelligence and creative web engineering.
+            </p>
+            <p class="bio-body">
+              Rather than chasing trends for the sake of it, I focus on learning fundamentals deeply,
+              solving problems systematically, and crafting interfaces that feel intuitive on every screen.
+            </p>
+          </article>
+
+          <!-- Pillars Card -->
+          <article class="bento-card bento-pillars spotlight-card reveal reveal-delay-1">
+            <span class="mono-label">Core Mindset</span>
+            <ul class="pillar-list">
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" stroke-linejoin="round"/>
+                    <path d="M3 12l9 4.5 9-4.5" stroke-linejoin="round"/>
+                    <path d="M3 16.5L12 21l9-4.5" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Information Technology Student</h3>
+                  <p>Building strong foundations in programming, systems thinking, and web architecture.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Continuous Learner</h3>
+                  <p>Always experimenting, reading documentation, and sharpening craft through hands-on projects.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Creative Thinker</h3>
+                  <p>Balancing technical precision with expressive visual direction and thoughtful user journeys.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z" stroke-linejoin="round"/>
+                    <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Interested in Modern Technologies</h3>
+                  <p>Keeping pace with AI-assisted workflows, modern web standards, and interactive design.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Location & Coordinate Card -->
+          <article class="bento-card bento-location spotlight-card reveal reveal-delay-2">
+            <div class="location-top">
+              <span class="mono-label">Location</span>
+              <span class="status-pill"><span class="status-pulse"></span>IST (UTC+5:30)</span>
+            </div>
+            <div class="location-body">
+              <h3 class="location-city">Vazhakulam, Kerala</h3>
+              <p class="location-sub">India · Vishwajyothi College</p>
+            </div>
+            <div class="radar-decoration" aria-hidden="true">
+              <span class="radar-ring r1"></span>
+              <span class="radar-ring r2"></span>
+              <span class="radar-dot"></span>
+            </div>
+          </article>
+
+          <!-- Interests Cloud Card -->
+          <article class="bento-card bento-interests spotlight-card reveal reveal-delay-3">
+            <span class="mono-label">Areas of Interest</span>
+            <div class="interest-tags">
+              <span class="interest-tag">Web Development</span>
+              <span class="interest-tag">UI/UX Design</span>
+              <span class="interest-tag">Artificial Intelligence</span>
+              <span class="interest-tag">Digital Services</span>
+              <span class="interest-tag">Software Development</span>
+              <span class="interest-tag">Creative Technology</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: SKILLS
+         ========================================================= -->
+    <section class="section skills-section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="section-index">02 / SKILLS</span>
+            <h2 class="section-title" id="skills-heading">
+              Tools &amp; <span class="text-accent">disciplines.</span>
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter -->
+          <div class="filter-tabs" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-filter="programming" role="tab" aria-selected="false">Programming</button>
+            <button type="button" class="filter-tab" data-filter="web" role="tab" aria-selected="false">Web</button>
+            <button type="button" class="filter-tab" data-filter="other" role="tab" aria-selected="false">Other</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Programming -->
+          <article class="skill-card spotlight-card reveal" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">C</span>
+              <span class="skill-cat">Programming</span>
+            </div>
+            <h3 class="skill-name">C</h3>
+            <p class="skill-desc">Structured programming fundamentals, memory concepts, and algorithmic logic.</p>
+          </article>
+
+          <article class="skill-card spotlight-card reveal reveal-delay-1" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3c-3 0-4 1.5-4 3.5V9h8v1H6.5C4.5 10 3 11.5 3 14s1.5 4 3.5 4H8v-2.5C8 13.5 9.5 12 11.5 12h4c1.5 0 2.5-1 2.5-2.5V6.5C18 4.5 16 3 12 3z" stroke-linejoin="round"/>
+                  <path d="M12 21c3 0 4-1.5 4-3.5V15H8v-1h9.5c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4H16v2.5c0 2-1.5 3.5-3.5 3.5h-4C7 12 6 13 6 14.5v3C6 19.5 8 21 12 21z" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Programming</span>
+            </div>
+            <h3 class="skill-name">Python</h3>
+            <p class="skill-desc">Clean scripting, problem-solving, automation experiments, and exploring AI concepts.</p>
+          </article>
+
+          <article class="skill-card spotlight-card reveal reveal-delay-2" data-category="programming">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z" stroke-linejoin="round"/>
+                  <path d="M16 11h2a2 2 0 0 1 0 4h-2" stroke-linecap="round"/>
+                  <path d="M8 4s1 1 0 2 0 2 0 2M12 4s1 1 0 2 0 2 0 2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Programming</span>
+            </div>
+            <h3 class="skill-name">Java</h3>
+            <p class="skill-desc">Object-oriented design principles, modular thinking, and core software structures.</p>
+          </article>
+
+          <!-- Web Technologies -->
+          <article class="skill-card spotlight-card reveal" data-category="web">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 3l1.5 16L12 21l6.5-2L20 3H4z" stroke-linejoin="round"/>
+                  <path d="M8 8h8l-.5 4h-7l.4 3.5L12 16.5l3.1-1 .2-2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Web Technologies</span>
+            </div>
+            <h3 class="skill-name">HTML5</h3>
+            <p class="skill-desc">Semantic structure, accessibility landmarks, SEO-friendly markup, and clean document architecture.</p>
+          </article>
+
+          <article class="skill-card spotlight-card reveal reveal-delay-1" data-category="web">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l8 4v6c0 4.5-3.4 7.5-8 8-4.6-.5-8-3.5-8-8V7l8-4z" stroke-linejoin="round"/>
+                  <path d="M9 10h6M9 14h4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Web Technologies</span>
+            </div>
+            <h3 class="skill-name">CSS3</h3>
+            <p class="skill-desc">Modern Grid &amp; Flexbox layouts, custom properties, fluid typography, and smooth motion.</p>
+          </article>
+
+          <article class="skill-card spotlight-card reveal reveal-delay-2" data-category="web">
+            <div class="skill-top">
+              <span class="skill-icon mono-glyph" aria-hidden="true">JS</span>
+              <span class="skill-cat">Web Technologies</span>
+            </div>
+            <h3 class="skill-name">JavaScript</h3>
+            <p class="skill-desc">Interactive DOM engineering, vanilla ES6+ logic, event handling, and client-side validation.</p>
+          </article>
+
+          <!-- Other Skills -->
+          <article class="skill-card spotlight-card reveal" data-category="other">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="8" height="8" rx="2"/>
+                  <rect x="13" y="3" width="8" height="5" rx="2"/>
+                  <rect x="13" y="10" width="8" height="11" rx="2"/>
+                  <rect x="3" y="13" width="8" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Other Skills</span>
+            </div>
+            <h3 class="skill-name">UI/UX Design</h3>
+            <p class="skill-desc">Visual hierarchy, clear user flows, spacing systems, and minimalist interface aesthetics.</p>
+          </article>
+
+          <article class="skill-card spotlight-card reveal reveal-delay-1" data-category="other">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="6" cy="6" r="2.5"/>
+                  <circle cx="18" cy="6" r="2.5"/>
+                  <circle cx="6" cy="18" r="2.5"/>
+                  <path d="M6 8.5v7M18 8.5c0 4-6 3-12 7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Other Skills</span>
+            </div>
+            <h3 class="skill-name">Git &amp; GitHub</h3>
+            <p class="skill-desc">Version control workflows, clean commit habits, branching, and collaborative repositories.</p>
+          </article>
+
+          <article class="skill-card spotlight-card reveal reveal-delay-2" data-category="other">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="4" width="14" height="11" rx="2"/>
+                  <rect x="14" y="9" width="8" height="11" rx="1.5"/>
+                  <path d="M6 19h5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Other Skills</span>
+            </div>
+            <h3 class="skill-name">Responsive Web Design</h3>
+            <p class="skill-desc">Fluid mobile-first layouts that adapt cleanly across phones, tablets, laptops, and desktops.</p>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="other">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 18h6M10 21h4" stroke-linecap="round"/>
+                  <path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.4 2.1h4.2c.2-.8.7-1.6 1.4-2.1A6 6 0 0 0 12 3z" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="skill-cat">Other Skills</span>
+            </div>
+            <h3 class="skill-name">Problem Solving</h3>
+            <p class="skill-desc">Breaking complex challenges into clear, testable steps with calm analytical thinking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: FEATURED PROJECTS
+         ========================================================= -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">03 / PROJECTS</span>
+          <h2 class="section-title" id="projects-heading">
+            Featured <span class="text-accent">concepts &amp; builds.</span>
+          </h2>
+          <p class="section-lead">
+            Selected concepts spanning road safety hardware, web platforms, and digital brand systems.
+          </p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: Smart Helmet System -->
+          <article class="project-card spotlight-card reveal" data-project="smart-helmet">
+            <div class="project-media" role="button" tabindex="0" aria-label="View details for Smart Helmet System" data-open-modal="smart-helmet">
+              <img
+                src="assets/images/smart-helmet.jpg"
+                alt="Futuristic matte-black smart motorcycle helmet concept with neon green sensor optics"
+                loading="lazy"
+                width="1024"
+                height="640"
+              >
+              <div class="project-media-overlay">
+                <span class="media-badge">01 · Road Safety Concept</span>
+                <span class="media-hint">Quick View ↗</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head">
+                <span class="mono-index">PROJECT 01</span>
+                <span class="project-status">Concept</span>
+              </div>
+              <h3 class="project-title">Smart Helmet System</h3>
+              <p class="project-desc">
+                A road safety project combining helmet detection, accident detection, GPS tracking and emergency alerts.
+              </p>
+
+              <ul class="tag-list" aria-label="Project tags">
+                <li>Helmet Detection</li>
+                <li>Accident Sensing</li>
+                <li>GPS Tracking</li>
+                <li>Emergency Alerts</li>
+              </ul>
+
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  data-placeholder-link="Live Demo"
+                  data-project-name="Smart Helmet System"
+                >
+                  <span>Live Demo</span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  data-placeholder-link="GitHub Repository"
+                  data-project-name="Smart Helmet System"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.94c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Rivo Vehicle Rentals -->
+          <article class="project-card project-card-reverse spotlight-card reveal" data-project="rivo-rentals">
+            <div class="project-media" role="button" tabindex="0" aria-label="View details for Rivo Vehicle Rentals" data-open-modal="rivo-rentals">
+              <img
+                src="assets/images/rivo-rentals.jpg"
+                alt="Dark charcoal car and matte-black motorcycle on a misty Kerala road at dusk with neon green reflections"
+                loading="lazy"
+                width="1024"
+                height="640"
+              >
+              <div class="project-media-overlay">
+                <span class="media-badge">02 · Mobility Platform Concept</span>
+                <span class="media-hint">Quick View ↗</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head">
+                <span class="mono-index">PROJECT 02</span>
+                <span class="project-status project-status-live">Live</span>
+              </div>
+              <h3 class="project-title">Rivo Vehicle Rentals</h3>
+              <p class="project-desc">
+                A vehicle rental website concept for discovering and renting cars and bikes across Kerala.
+              </p>
+
+              <ul class="tag-list" aria-label="Project tags">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>UI/UX Design</li>
+              </ul>
+
+              <div class="project-actions">
+                <a
+                  href="https://jjo727404-cmyk.github.io/rental/#price"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <span>Live Demo</span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  data-placeholder-link="GitHub Repository"
+                  data-project-name="Rivo Vehicle Rentals"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.94c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Rivo Digital -->
+          <article class="project-card spotlight-card reveal" data-project="rivo-digital">
+            <div class="project-media" role="button" tabindex="0" aria-label="View details for Rivo Digital" data-open-modal="rivo-digital">
+              <img
+                src="assets/images/rivo-digital.jpg"
+                alt="Minimalist dark smoked glass geometric panels illuminated by neon green edge light for Rivo Digital"
+                loading="lazy"
+                width="1024"
+                height="640"
+              >
+              <div class="project-media-overlay">
+                <span class="media-badge">03 · Brand &amp; Services Concept</span>
+                <span class="media-hint">Quick View ↗</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-head">
+                <span class="mono-index">PROJECT 03</span>
+                <span class="project-status">Concept</span>
+              </div>
+              <h3 class="project-title">Rivo Digital</h3>
+              <p class="project-desc">
+                A digital services brand concept focused on providing creative and digital solutions.
+              </p>
+
+              <ul class="tag-list" aria-label="Project tags">
+                <li>Brand Concept</li>
+                <li>UI/UX Design</li>
+                <li>Web Design</li>
+                <li>Digital Solutions</li>
+              </ul>
+
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  data-placeholder-link="Live Demo"
+                  data-project-name="Rivo Digital"
+                >
+                  <span>Live Demo</span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  data-placeholder-link="GitHub Repository"
+                  data-project-name="Rivo Digital"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.94c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects-note reveal">
+          <span class="note-dot" aria-hidden="true"></span>
+          Projects without a published URL still use placeholder buttons — click any project image for a quick overview.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: SERVICES
+         ========================================================= -->
+    <section class="section services-section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">04 / SERVICES</span>
+          <h2 class="section-title" id="services-heading">
+            How I can <span class="text-accent">help build.</span>
+          </h2>
+          <p class="section-lead">
+            Select any service to expand details or jump directly to the inquiry form.
+          </p>
+        </div>
+
+        <div class="services-list" role="list">
+          <article class="service-row reveal" data-service="Website Development">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">01</span>
+              <span class="service-name">Website Development</span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>Clean, semantic, and fast static websites engineered with HTML5, CSS3, and Vanilla JavaScript — responsive across desktop, tablet, and mobile.</p>
+                <a href="#contact" class="service-inquire" data-prefill-subject="Website Development Inquiry">Inquire about this service ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-row reveal reveal-delay-1" data-service="Landing Page Design">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">02</span>
+              <span class="service-name">Landing Page Design</span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>Focused, visually striking single-page launches designed around clear hierarchy, strong readability, and purposeful calls to action.</p>
+                <a href="#contact" class="service-inquire" data-prefill-subject="Landing Page Design Inquiry">Inquire about this service ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-row reveal reveal-delay-2" data-service="Portfolio Website Creation">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">03</span>
+              <span class="service-name">Portfolio Website Creation</span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>Custom personal websites for students, developers, and creatives that showcase projects, skills, and story without looking like a generic template.</p>
+                <a href="#contact" class="service-inquire" data-prefill-subject="Portfolio Website Creation Inquiry">Inquire about this service ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-row reveal reveal-delay-3" data-service="UI/UX Design">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">04</span>
+              <span class="service-name">UI/UX Design</span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>Thoughtful layout structure, typography pairing, contrast balance, and intuitive interaction flows tailored to real users.</p>
+                <a href="#contact" class="service-inquire" data-prefill-subject="UI/UX Design Inquiry">Inquire about this service ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-row reveal reveal-delay-3" data-service="Digital Solutions">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">05</span>
+              <span class="service-name">Digital Solutions</span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>Creative web concepts, digital presence planning, and practical frontend prototypes shaped around modern ideas and small teams.</p>
+                <a href="#contact" class="service-inquire" data-prefill-subject="Digital Solutions Inquiry">Inquire about this service ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: CONTACT
+         ========================================================= -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Info Column -->
+          <div class="contact-info reveal">
+            <span class="section-index">05 / CONTACT</span>
+            <h2 class="section-title" id="contact-heading">
+              Have a Project in <span class="text-accent">Mind?</span>
+            </h2>
+            <p class="contact-intro">
+              Whether it's a website concept, collaboration idea, or just a conversation about
+              technology and design — feel free to reach out.
+            </p>
+
+            <div class="contact-static-note">
+              <span class="note-dot" aria-hidden="true"></span>
+              <p>This is a static portfolio website. Submitting the form validates your details and prepares a <strong>mailto:</strong> email draft in your mail app.</p>
+            </div>
+
+            <!-- Contact Channels (Placeholders clearly marked) -->
+            <div class="contact-channels">
+              <div class="channel-card spotlight-card">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M3 7l9 6 9-6" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="channel-meta">
+                  <span class="mono-label">Email Placeholder</span>
+                  <a href="mailto:joseph.seby@example.com" class="channel-value" id="email-placeholder">joseph.seby@example.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="joseph.seby@example.com" aria-label="Copy placeholder email address">Copy</button>
+              </div>
+
+              <div class="social-cards">
+                <button type="button" class="social-card spotlight-card" data-placeholder-link="LinkedIn Profile" data-project-name="Joseph Seby">
+                  <span class="social-icon" aria-hidden="true">in</span>
+                  <span class="social-label">LinkedIn</span>
+                  <span class="social-ext" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" class="social-card spotlight-card" data-placeholder-link="GitHub Profile" data-project-name="Joseph Seby">
+                  <span class="social-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.94c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+                    </svg>
+                  </span>
+                  <span class="social-label">GitHub</span>
+                  <span class="social-ext" aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="contact-form-wrap spotlight-card reveal reveal-delay-1">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row-two">
+                <div class="field">
+                  <label for="contact-name">Name</label>
+                  <input type="text" id="contact-name" name="name" placeholder="Your full name" autocomplete="name" required>
+                  <span class="field-error" id="error-name" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label for="contact-email">Email</label>
+                  <input type="email" id="contact-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                  <span class="field-error" id="error-email" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="subject" placeholder="What would you like to discuss?" required>
+                <span class="field-error" id="error-subject" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" placeholder="Tell me a little about your project or idea..." required></textarea>
+                <span class="field-error" id="error-message" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Compose Email Draft</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <!-- Result Box (Mailto Fallback / Confirmation) -->
+              <div class="form-result" id="form-result" hidden aria-live="polite">
+                <p class="form-result-title">Your email draft is ready</p>
+                <p class="form-result-text">Your default email app should open shortly. If nothing opened, use the link below or copy the message text.</p>
+                <div class="form-result-actions">
+                  <a href="#" id="mailto-direct-link" class="btn btn-primary btn-sm">Open Email App</a>
+                  <button type="button" id="copy-draft-btn" class="btn btn-ghost btn-sm">Copy Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 8: FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo footer-logo" aria-label="Back to top">
+            JS<span class="accent-dot">.</span>
+          </a>
+          <p class="footer-tagline">
+            Information Technology Student &amp; Creative Developer in Kerala, India.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-social">
+          <button type="button" class="footer-social-link" data-placeholder-link="LinkedIn Profile" data-project-name="Joseph Seby" aria-label="LinkedIn placeholder">in</button>
+          <button type="button" class="footer-social-link" data-placeholder-link="GitHub Profile" data-project-name="Joseph Seby" aria-label="GitHub placeholder">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.94c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+            </svg>
+          </button>
+          <a href="mailto:joseph.seby@example.com" class="footer-social-link" aria-label="Email placeholder">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Joseph Seby. Crafted with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        <a href="#home" class="footer-top-text">Back to top ↑</a>
+      </div>
+
+      <!-- Signature Architectural Wordmark -->
+      <div class="footer-watermark" aria-hidden="true">JOSEPH SEBY</div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button with Scroll Progress Ring -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top">
+    <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="progress-ring-bg" cx="24" cy="24" r="21"/>
+      <circle class="progress-ring-fill" id="progress-ring-fill" cx="24" cy="24" r="21"/>
+    </svg>
+    <svg class="top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Project Quick-View Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-image-wrap">
+        <img id="modal-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Project preview">
+      </div>
+      <div class="modal-content">
+        <span class="mono-index" id="modal-index">PROJECT</span>
+        <h3 class="modal-title" id="modal-title">Project Title</h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-highlights" id="modal-highlights"></div>
+        <ul class="tag-list" id="modal-tags"></ul>
+        <div class="modal-actions" id="modal-actions" hidden>
+          <a href="#" id="modal-live-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <span>Open Live Demo</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <p class="modal-note" id="modal-note">Replace the placeholder Live Demo and GitHub handlers inside <code>script.js</code> with your real URLs once deployed.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
